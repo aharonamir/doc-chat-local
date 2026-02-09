@@ -1,6 +1,6 @@
 # doc-chat-local
 
-A local-first knowledge assistant that answers questions about your documentation and GitHub repositories using Retrieval-Augmented Generation (RAG). Inspired by [kapa.ai](https://kapa.ai).
+A local-first knowledge assistant that answers questions about your documentation and GitHub repositories using Retrieval-Augmented Generation (RAG).
 
 Ingest Markdown, TXT, HTML files or entire GitHub repos, then ask questions in a conversational chat UI — with source citations on every answer.
 

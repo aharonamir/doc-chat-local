@@ -4,7 +4,7 @@
 
 ## Goal
 
-Build an intermediate, local-first knowledge assistant inspired by kapa.ai that answers questions about documentation and GitHub repositories using Retrieval-Augmented Generation (RAG).
+Build an intermediate, local-first knowledge assistant that answers questions about documentation and GitHub repositories using Retrieval-Augmented Generation (RAG).
 
 ## Target User
 
