@@ -53,21 +53,15 @@ class QueryEngine:
             memory: Session memory instance. Creates default if None.
             llm_model: LLM model to use. Defaults to config value.
             api_key: API key for LLM. Defaults to config value.
-            base_url: Base URL for LLM API (for deepseek compatibility).
+            base_url: Base URL for LLM API.
         """
         self.vector_store = vector_store or VectorStore()
         self.memory = memory or SessionMemory()
         self.llm_model = llm_model or config.LLM_MODEL
-        self.api_key = api_key or config.OPENAI_API_KEY
+        self.api_key = api_key or config.LLM_API_KEY
+        self.base_url = base_url or config.LLM_BASE_URL
 
-        # Configure client based on model
-        if "deepseek" in self.llm_model.lower():
-            self.client = OpenAI(
-                api_key=self.api_key,
-                base_url=base_url or "https://api.deepseek.com",
-            )
-        else:
-            self.client = OpenAI(api_key=self.api_key, base_url=base_url)
+        self.client = OpenAI(api_key=self.api_key, base_url=self.base_url)
 
     def query(
         self,

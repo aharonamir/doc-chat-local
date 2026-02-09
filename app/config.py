@@ -17,10 +17,13 @@ class Config:
 
     # API Keys
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
+    LLM_API_KEY: str = os.getenv("LLM_API_KEY", "")
 
     # Model settings
-    LLM_MODEL: str = os.getenv("LLM_MODEL", "deepseek-chat")
-    EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "text-embedding-3-large")
+    LLM_MODEL: str = os.getenv("LLM_MODEL", "qwen-plus")
+    EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "text-embedding-v2")
+    BASE_URL: str = os.getenv("OPENAI_BASE_URL", "")
+    LLM_BASE_URL: str = os.getenv("LLM_BASE_URL", "https://dashscope.aliyuncs.com/api/v1")
 
     # Storage paths
     CHROMA_PATH: Path = Path(os.getenv("CHROMA_PATH", "./storage/chroma"))
@@ -51,8 +54,8 @@ class Config:
         """
         errors = []
 
-        if not cls.OPENAI_API_KEY:
-            errors.append("OPENAI_API_KEY is required")
+        if not cls.LLM_API_KEY:
+            errors.append("LLM_API_KEY is required")
 
         return errors
 

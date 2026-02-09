@@ -17,10 +17,13 @@ class EmbeddingGenerator:
 
         Args:
             model: Embedding model to use. Defaults to config value.
-            api_key: OpenAI API key. Defaults to config value.
+            api_key: Qwen API key. Defaults to config value.
         """
         self.model = model or config.EMBEDDING_MODEL
-        self.client = OpenAI(api_key=api_key or config.OPENAI_API_KEY)
+        self.client = OpenAI(api_key=api_key or config.LLM_API_KEY,
+                             base_url=config.LLM_BASE_URL)
+        print(f'Qwen embedding model: {self.model}')
+
 
     def generate(self, texts: list[str]) -> list[list[float]]:
         """Generate embeddings for a list of texts.
